@@ -1,0 +1,316 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #2c2424;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* padding: 0px 48px 16px; */
+}
+
+/* التخطيط الرئيسي: عمودين متساويين */
+.page-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: stretch;
+    flex: 1;
+}
+
+/* كارت الفورم على الشمال */
+.form-card {
+    position: relative;
+    background-color: #fffafb;
+    border-radius: 16px;
+    padding: 48px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(190, 30, 60, 0.12);
+    margin: 50px 10px 50px 70px;
+    width: 650px;
+}
+
+/* شكل زخرفي خفيف في الخلفية يشبه نقطة الدم */
+/* .form-card::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 210px;
+  height: 210px;
+  background: rgba(185, 28, 52, 0.14);
+  border-radius: 0 60% 60% 60%;
+  transform: rotate(45deg);
+  pointer-events: none;
+} */
+
+/* .form-card::after {
+  content: "";
+  position: absolute;
+  bottom: -80px;
+  left: -60px;
+  width: 240px;
+  height: 160px;
+  background: rgba(185, 28, 52, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+} */
+
+.form-content {
+    position: relative;
+    z-index: 1;
+}
+
+.form-content h1 {
+    font-size: 50px;
+    font-weight: 900;
+    color: #2b2424;
+    margin-bottom: 8px;
+}
+
+.form-content h1 span {
+    color: #A91F24;
+}
+
+.subtitle {
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 28px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #fffafb;
+    border-radius: 35px;
+    padding: 20px;
+    /* box-shadow: 0 10px 20px rgba(190, 30, 60, 0.12); */
+}
+
+input {
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    background-color: #f3efec;
+    font-size: 15px;
+    color: #333;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+input::placeholder {
+    color: #6b6b6b;
+}
+
+input:focus {
+    border-color: #b11b32;
+    background-color: #fff;
+}
+
+.btn-register {
+    margin-top: 12px;
+    width: 72%;
+    align-self: center;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #c62843, #8f0f24);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(177, 27, 50, 0.28);
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-register:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+
+/* كارت الصورة على اليمين */
+.image-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #edc3bf9a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    margin: 50px 60px 20px 0px;
+    height: 680px;
+    box-shadow: 0 10px 20px rgba(190, 30, 60, 0.12);
+}
+
+.image-card img {
+    width: 900px;
+    height: 670px;
+    object-fit: cover;
+    display: block;
+    margin: 50px 40px 20px 0px;
+}
+
+/* الفوتر */
+/* footer {
+    text-align: center;
+    background-color:#f6bab59a ;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #4a4040;
+    line-height: 1.6;
+} */
+
+/* الميديا كويري للموبايل بالـ column */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 16px;
+    }
+
+    .page-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .form-card {
+        padding: 32px 24px;
+    }
+
+    .btn-register {
+        width: 100%;
+    }
+
+    .image-card {
+        min-height: 320px;
+    }
+}
+
+.navbar {
+    background-color: #E4A3A3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    border-bottom: 1px solid #ece3e2;
+    width: 100%;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* .logo-circle {
+    width: 28px;
+    height: 28px;
+    background-color: #a6192e;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+} */
+
+.brand-name {
+    font-size: 25px;
+    font-weight: 700;
+    color: #2b1d1d;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #2b1d1d;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #ffffff;
+}
+
+.btn-login {
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: 0.2s ease;
+    background-color: #A91F24;
+}
+
+
+.btn-login:hover {
+    background: #86031b;
+    color: white;
+}
+
+.drop-icon {
+    width: 24px;
+    height: 32px;
+    background: #a6192e;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(2px);
+}
+
+.drop-icon::before,
+.drop-icon::after {
+    content: "";
+    position: absolute;
+    background: #ffffff;
+    border-radius: 2px;
+    top: 58%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.drop-icon::before {
+    width: 10px;
+    height: 2.5px;
+}
+
+.drop-icon::after {
+    width: 2.5px;
+    height: 10px;
+}
+
+/* الميديا كويري للموبايل */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+}
